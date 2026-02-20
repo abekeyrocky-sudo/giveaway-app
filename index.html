@@ -1,54 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>AgenX Ltd - Exclusive Rewards</title>
+    <title>AgenX Ltd - Exclusive Reward</title>
     
-    <!-- Google Fonts: Poppins (Modern & Clean) -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
-    <!-- SweetAlert2 (Beautiful Popups) -->
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <!-- Confetti Effect -->
+    <!-- Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <style>
-        /* --- CORE VARIABLES & RESET --- */
         :root {
-            --primary: #10B981; /* Modern Green */
-            --primary-dark: #059669;
-            --accent: #F97316; /* Vibrant Orange */
-            --bg-color: #F3F4F6;
-            --surface: #FFFFFF;
-            --text-main: #1F2937;
-            --text-light: #6B7280;
-            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            --primary: #059669;
+            --accent: #F59E0B;
+            --bg: #F3F4F6;
+            --white: #ffffff;
+            --text: #1F2937;
         }
 
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Hind Siliguri', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #fff; z-index: 9999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
         }
+        .loader {
+            width: 50px; height: 50px; border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary); border-radius: 50%;
+            animation: spin 1s linear infinite; margin-bottom: 15px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
         /* --- HEADER --- */
         .navbar {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
+            background: #ffffff;
             padding: 15px 20px;
             position: fixed;
             top: 0;
@@ -63,331 +56,268 @@
         .brand-logo {
             font-size: 22px;
             font-weight: 700;
-            color: var(--primary);
+            color: var(--primary); /* 'AgenX' এবং আইকনের সবুজ রঙ */
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+        }
+
+        .brand-logo span { 
+            color: var(--accent); /* 'Ltd' এর জন্য কমলা রঙ */
+        }
+
+        .live-promo {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary); /* 'Live Promo' এবং গিফট আইকনের সবুজ রঙ */
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* --- CONTAINER --- */
+        .container { max-width: 500px; margin: 20px auto; padding: 0 15px; flex: 1; }
+        .card {
+            background: var(--white); border-radius: 16px; padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05); text-align: center;
+            margin-bottom: 20px; animation: slideUp 0.5s ease-out;
         }
         
-        .brand-logo span { color: var(--accent); }
-
-        /* --- MAIN CONTAINER --- */
-        .app-container {
-            margin-top: 80px; /* Space for fixed header */
-            padding: 20px;
-            max-width: 500px;
-            margin-left: auto;
-            margin-right: auto;
-            flex-grow: 1;
-        }
-
-        /* --- CARDS & SECTIONS --- */
-        .card {
-            background: var(--surface);
-            border-radius: 20px;
-            padding: 25px;
-            box-shadow: var(--shadow);
-            text-align: center;
-            transition: transform 0.3s ease;
-            animation: fadeUp 0.6s ease-out;
-        }
-
-        h1 { font-size: 24px; font-weight: 700; margin-bottom: 10px; color: var(--text-main); }
-        p { color: var(--text-light); font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
-
-        .hero-img {
-            width: 100%;
-            border-radius: 15px;
-            margin-bottom: 20px;
-            object-fit: cover;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
+        h1 { font-size: 22px; margin-bottom: 10px; color: var(--text); font-weight: 700; }
+        p { font-size: 15px; color: #4B5563; line-height: 1.6; margin-bottom: 20px; }
+        
+        .hero-img { width: 100%; border-radius: 12px; margin-bottom: 20px; display: block; }
+        .custom-icon { width: 80px; margin-bottom: 15px; }
 
         /* --- BUTTONS --- */
         .btn {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            border-radius: 50px;
-            font-size: 16px;
-            font-weight: 600;
-            width: 100%;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
+            background: linear-gradient(135deg, var(--primary), #10B981);
+            color: white; border: none; padding: 14px 28px;
+            border-radius: 50px; font-size: 16px; font-weight: 600;
+            width: 100%; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            transition: transform 0.2s; display: flex; align-items: center; justify-content: center; gap: 10px;
         }
-
         .btn:active { transform: scale(0.98); }
-        .btn-orange { background: linear-gradient(135deg, var(--accent), #EA580C); box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4); }
+        .btn-wa { background: #25D366; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); }
+        .btn-fb { background: #1877F2; box-shadow: 0 4px 15px rgba(24, 119, 242, 0.3); }
 
-        /* --- QUIZ STYLES --- */
-        .quiz-option {
-            background: #F9FAFB;
-            border: 2px solid #E5E7EB;
-            padding: 15px;
-            border-radius: 12px;
-            margin-bottom: 12px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+        /* --- QUIZ --- */
+        .quiz-header { display: flex; justify-content: space-between; margin-bottom: 15px; color: #6B7280; font-size: 14px; }
+        .rules-btn { cursor: pointer; color: var(--accent); font-weight: bold; }
+        .option {
+            background: #F9FAFB; border: 2px solid #E5E7EB; padding: 15px;
+            border-radius: 12px; margin-bottom: 10px; cursor: pointer;
+            text-align: left; transition: all 0.2s; font-weight: 500;
         }
-        .quiz-option:hover {
-            border-color: var(--primary);
-            background: #ECFDF5;
-            color: var(--primary-dark);
-        }
-
-        /* --- LOADER --- */
-        .loader-container { margin: 40px 0; }
-        .progress-bar {
-            width: 100%;
-            height: 8px;
-            background: #E5E7EB;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-top: 15px;
-        }
-        .progress-fill {
-            height: 100%;
-            background: var(--primary);
-            width: 0%;
-            transition: width 0.3s ease;
-            border-radius: 10px;
-        }
+        .option:hover { border-color: var(--primary); background: #ECFDF5; color: var(--primary); }
 
         /* --- GAME GRID --- */
-        .game-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-            margin-top: 20px;
-        }
+        .box-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
         .gift-box {
-            aspect-ratio: 1;
-            background: #ECFDF5;
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 40px;
-            cursor: pointer;
-            transition: all 0.3s;
-            position: relative;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            background: #ECFDF5; aspect-ratio: 1; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: transform 0.2s; position: relative;
         }
-        .gift-box:hover { transform: translateY(-3px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
-        .gift-box.opened { background: #fff; border: 2px solid var(--primary); animation: pop 0.3s ease; }
-        
-        .box-lid { transition: transform 0.3s; width: 66%; height: auto; pointer-events: none; }
-        .gift-box:hover .box-lid { transform: rotate(-10deg) translateY(-5px); }
+        .gift-box:hover { transform: scale(1.05); }
+        .gift-box img.lid { width: 60%; transition: 0.3s; }
+        .gift-box.opened img.lid { opacity: 0; transform: scale(0); }
+        .gift-box .content { position: absolute; opacity: 0; transform: scale(0); transition: 0.3s; width: 60%; }
+        .gift-box.opened .content { opacity: 1; transform: scale(1); }
+        .gift-box.shake { animation: shake 0.5s; }
+
+        /* --- PROGRESS BAR --- */
+        .progress-container { width: 100%; background: #E5E7EB; border-radius: 10px; height: 14px; margin: 15px 0; overflow: hidden; }
+        .progress-bar { height: 100%; background: linear-gradient(90deg, #F59E0B, #D97706); width: 0%; transition: width 0.5s ease; }
 
         /* --- COMMENT SECTION --- */
-        .comments-wrapper {
-            margin-top: 30px;
-            background: white;
-            padding: 20px;
-            border-radius: 20px 20px 0 0;
-            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+        .comments-wrapper { background: var(--white); padding: 20px; margin-top: auto; border-top: 1px solid #E5E7EB; }
+        .comment-input-area { display: flex; gap: 10px; margin-bottom: 20px; }
+        .comment-input-area input {
+            flex: 1; padding: 10px; border: 1px solid #D1D5DB; border-radius: 8px; outline: none;
         }
-        .comment-item {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 15px;
-            border-bottom: 1px solid #f0f0f0;
-            padding-bottom: 10px;
+        .comment-input-area button {
+            background: var(--primary); color: white; border: none; padding: 0 15px; border-radius: 8px; cursor: pointer;
         }
-        .avatar {
-            width: 45px; height: 45px;
-            border-radius: 50%;
-            background-color: #eee;
-            object-fit: cover;
-        }
-        .comment-body h4 { margin: 0; font-size: 14px; color: var(--primary-dark); }
-        .comment-body p { margin: 4px 0 0 0; font-size: 13px; color: #4B5563; }
-        .time { font-size: 11px; color: #9CA3AF; margin-top: 4px; display: block; }
+        .comment { display: flex; gap: 12px; border-bottom: 1px solid #F3F4F6; padding-bottom: 12px; margin-bottom: 12px; animation: fadeIn 0.5s; }
+        .avatar { width: 40px; height: 40px; border-radius: 50%; background: #ddd; object-fit: cover; }
+        .c-body h4 { font-size: 14px; margin-bottom: 2px; color: var(--primary); font-weight: 600; }
+        .c-body p { font-size: 13px; margin: 0; color: #374151; }
+        .c-time { font-size: 11px; color: #9CA3AF; display: block; margin-top: 4px; }
 
-        /* --- ANIMATIONS --- */
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes pop {
-            0% { transform: scale(0.8); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
-        }
-        .hidden { display: none; }
-        
-        /* SweetAlert Customization */
-        .swal2-popup { border-radius: 20px !important; font-family: 'Poppins', sans-serif !important; }
-        .swal2-confirm { background: var(--primary) !important; box-shadow: none !important; }
-        .swal2-title { font-size: 20px !important; color: var(--text-main) !important; }
+        /* --- UTILS --- */
+        .hidden { display: none !important; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 
+        /* SweetAlert Custom Link */
+        .swal2-html-container a { color: var(--primary); text-decoration: underline; font-weight: bold; }
     </style>
 </head>
 <body>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="loader"></div>
+        <p style="font-weight: 600; color: var(--text);">AgenX Ltd...</p>
+        <p style="font-size: 12px; color: #9CA3AF;">Loading Resources</p>
+    </div>
 
     <!-- Header -->
     <nav class="navbar">
         <div class="brand-logo">
             <i class="fas fa-cube"></i> AgenX<span>Ltd</span>
         </div>
-        <div style="font-size: 12px; font-weight: 600; color: var(--primary);">
+        <div class="live-promo">
             <i class="fas fa-gift"></i> Live Promo
         </div>
     </nav>
 
-    <div class="app-container">
+    <div class="container">
         
-        <!-- SECTION 1: WELCOME -->
-        <section id="screen-welcome" class="card">
-            <img src="https://i.postimg.cc/1zWXzGT7/Google-AI-Studio-2026-02-09T18-36-14-926Z.png" alt="AgenX Office" class="hero-img">
-            <h1>10,000TK Ramadan Gift 🌙</h1>
-            <p><strong>AgenX Ltd</strong> এর পক্ষ থেকে আপনাকে স্বাগতম! রমজান উপলক্ষে আমাদের কুইজে অংশ নিন এবং জিতে নিন <strong>১০,০০০ টাকা</strong> ইন্সট্যান্ট বোনাস।</p>
-            <button class="btn" onclick="startQuiz()">
-                অংশ নিন <i class="fas fa-arrow-right"></i>
-            </button>
-            <p style="font-size: 11px; margin-top: 15px; color: #9CA3AF;">*শর্তাবলী প্রযোজ্য। অফারটি সীমিত সময়ের জন্য।</p>
-        </section>
+        <!-- 1. WELCOME SCREEN -->
+        <div id="screen-welcome" class="card">
+            <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?q=80&w=1000&auto=format&fit=crop" class="hero-img" alt="Welcome">
+            <h1>১০,০০০ টাকা জয়ের সুবর্ণ সুযোগ! 🎁</h1>
+            <p><strong>AgenX Ltd</strong> এর মেগা কুইজে অংশ নিন। মাত্র ৪টি প্রশ্নের উত্তর দিয়ে জিতে নিন নিশ্চিত পুরস্কার।</p>
+            <button class="btn" onclick="startQuiz()">অংশগ্রহণ করুন <i class="fas fa-arrow-right"></i></button>
+        </div>
 
-        <!-- SECTION 2: QUIZ -->
-        <section id="screen-quiz" class="card hidden">
-            <div style="display:flex; justify-content:space-between; margin-bottom:15px; color:var(--primary);">
-                <span id="q-progress">Question 1/4</span>
-                <i class="fas fa-question-circle"></i>
+        <!-- 2. QUIZ SCREEN -->
+        <div id="screen-quiz" class="card hidden">
+            <div class="quiz-header">
+                <span id="q-progress">প্রশ্ন ১/৪</span>
+                <span class="rules-btn" onclick="showRules()"><i class="fas fa-question-circle"></i> নিয়মাবলী</span>
             </div>
+            <h2 id="q-text" style="font-size:18px; margin-bottom:20px; font-weight:600;">Loading...</h2>
+            <div id="q-options"></div>
+        </div>
+
+        <!-- 3. LOADING SCREEN -->
+        <div id="screen-loading" class="card hidden">
+            <i class="fas fa-cog fa-spin" style="font-size:40px; color:var(--primary); margin-bottom:15px;"></i>
+            <h3>উত্তর যাচাই করা হচ্ছে...</h3>
+            <div class="progress-container">
+                <div class="progress-bar" id="load-bar" style="background: var(--primary);"></div>
+            </div>
+            <ul style="text-align:left; font-size:13px; color:#6B7280; list-style:none; margin-top:15px;">
+                <li id="chk1"><i class="far fa-circle"></i> আইপি যাচাই করা হচ্ছে...</li>
+                <li id="chk2"><i class="far fa-circle"></i> পূর্বের বিজয়ী চেক করা হচ্ছে...</li>
+                <li id="chk3"><i class="far fa-circle"></i> পুরস্কার জেনারেট হচ্ছে...</li>
+            </ul>
+        </div>
+
+        <!-- 4. GAME SCREEN -->
+        <div id="screen-game" class="card hidden">
+            <h2 style="color:var(--primary);">অভিনন্দন! 🎉</h2>
+            <p>আপনার সব উত্তর সঠিক হয়েছে।<br>নিচের বক্স থেকে আপনার পুরস্কার খুঁজে নিন। (৩টি সুযোগ)</p>
+            <div class="box-grid" id="box-grid">
+                <!-- Boxes by JS -->
+            </div>
+        </div>
+
+        <!-- 5. SHARE SCREEN -->
+        <div id="screen-share" class="card hidden">
+            <img src="https://i.postimg.cc/PJxSrGM2/icon.png" class="custom-icon" alt="Win">
+            <h1>১০,০০০ টাকা জিতেছেন!</h1>
+            <p>টাকাটি আপনার একাউন্টে নিতে নিচের ধাপটি সম্পন্ন করুন।</p>
             
-            <h2 id="q-text" style="font-size: 18px; margin-bottom: 20px; font-weight: 600;">AgenX Ltd এর সার্ভিস কেমন?</h2>
-            
-            <div id="q-options">
-                <!-- Options will be injected via JS -->
-            </div>
-        </section>
-
-        <!-- SECTION 3: LOADING -->
-        <section id="screen-loading" class="card hidden">
-            <div class="loader-container">
-                <i class="fas fa-cog fa-spin" style="font-size: 40px; color: var(--primary);"></i>
-                <h3 style="margin-top: 20px;">উত্তর যাচাই করা হচ্ছে...</h3>
-                <p id="loading-msg">দয়া করে অপেক্ষা করুন</p>
-                <div class="progress-bar">
-                    <div class="progress-fill" id="loading-fill"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 4: GAME -->
-        <section id="screen-game" class="card hidden">
-            <h1 style="color: var(--primary);">অভিনন্দন! 🎉</h1>
-            <p>আপনার সব উত্তর সঠিক হয়েছে।<br>নিচের বক্স থেকে আপনার উপহার খুঁজে নিন। (৩টি সুযোগ)</p>
-            
-            <div class="game-grid" id="box-grid">
-                <!-- 9 Boxes generated by JS -->
-            </div>
-        </section>
-
-        <!-- SECTION 5: SHARE & CLAIM -->
-        <section id="screen-share" class="card hidden">
-            <div style="text-align: center;">
-                <i class="fas fa-check-circle" style="font-size: 50px; color: var(--primary); margin-bottom: 10px;"></i>
-                <h1>৳১০,০০০ জিতেছে!</h1>
-                <p>টাকাটি আপনার ওয়ালেটে নিতে নিচের ধাপটি সম্পন্ন করুন।</p>
-            </div>
-
-            <div style="background: #FFF7ED; padding: 15px; border-radius: 10px; border: 1px solid #FFEDD5; margin-bottom: 20px;">
-                <p style="margin: 0; color: #C2410C; font-weight: 600; font-size: 13px;">
-                    <i class="fas fa-exclamation-triangle"></i> নিয়ম: ৫ জন বন্ধু বা হোয়াটসঅ্যাপ গ্রুপে শেয়ার করুন।
+            <div style="background: #FFF7ED; padding: 15px; border-radius: 8px; border: 1px solid #FED7AA; margin-bottom: 20px;">
+                <p style="margin:0; color:#C2410C; font-weight:600; font-size:13px;">
+                    <i class="fas fa-bullhorn"></i> নিয়ম: বন্ধুদের বা গ্রুপে শেয়ার করে বারটি পূর্ণ করুন।
                 </p>
             </div>
 
-            <!-- Progress Bar -->
-            <div style="margin-bottom: 15px;">
-                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px;">
-                    <span>Progress</span>
-                    <span id="share-percent">0%</span>
-                </div>
-                <div class="progress-bar" style="height: 12px; background: #E5E7EB;">
-                    <div class="progress-fill" id="share-fill" style="background: var(--accent);"></div>
-                </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="share-bar"></div>
             </div>
+            <p style="font-size:12px; margin-bottom:15px;">Progress: <span id="share-percent">0</span>%</p>
 
-            <button class="btn btn-orange" onclick="shareAction('wa')">
+            <button class="btn btn-wa" onclick="openSharePopup('wa')" style="margin-bottom:10px;">
                 <i class="fab fa-whatsapp"></i> WhatsApp এ শেয়ার করুন
             </button>
-            <br>
-            <button class="btn" style="background: #3B82F6;" onclick="shareAction('fb')">
+            <button class="btn btn-fb" onclick="openSharePopup('fb')">
                 <i class="fab fa-facebook-messenger"></i> Messenger এ শেয়ার করুন
             </button>
 
-            <button id="claim-btn" class="btn hidden" style="margin-top: 20px; background: var(--text-main);" onclick="finalClaim()">
-                <i class="fas fa-wallet"></i> টাকা গ্রহণ করুন
+            <button id="claim-btn" class="btn hidden" onclick="finalClaim()" style="margin-top:20px; background:#1F2937;">
+                <i class="fas fa-wallet"></i> CLAIM MONEY
             </button>
-        </section>
+        </div>
 
     </div>
 
     <!-- COMMENTS SECTION -->
     <div class="comments-wrapper">
-        <h3 style="font-size: 16px; margin-bottom: 15px;">সাম্প্রতিক মন্তব্য (142)</h3>
+        <h3 style="font-size:16px; margin-bottom:15px;">Comments (<span id="comment-count">142</span>)</h3>
         
-        <div class="comment-item">
-            <img src="https://randomuser.me/api/portraits/men/45.jpg" class="avatar">
-            <div class="comment-body">
-                <h4>তানভীর হাসান</h4>
-                <p>আলহামদুলিল্লাহ! আমি আজ সকালেই পেমেন্ট পেয়েছি। ধন্যবাদ AgenX Ltd!</p>
-                <span class="time">২ মিনিট আগে</span>
-            </div>
+        <!-- Input Area -->
+        <div class="comment-input-area">
+            <input type="text" id="user-comment" placeholder="Write a comment...">
+            <button onclick="postComment()">Post</button>
         </div>
 
-        <div class="comment-item">
-            <img src="https://randomuser.me/api/portraits/women/68.jpg" class="avatar">
-            <div class="comment-body">
-                <h4>নাসরিন আক্তার</h4>
-                <p>প্রথমে বিশ্বাস করিনি, কিন্তু শেয়ার করার পর সত্যিই টাকা এসেছে। 😍</p>
-                <span class="time">৫ মিনিট আগে</span>
+        <div id="comment-list">
+            <div class="comment">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" class="avatar">
+                <div class="c-body">
+                    <h4>Tanvir Hasan</h4>
+                    <p>Alhamdulillah! Ami ajkei payment peyechi. Thanks AgenX.</p>
+                    <span class="c-time">2 mins ago</span>
+                </div>
             </div>
-        </div>
-
-        <div class="comment-item">
-            <img src="https://randomuser.me/api/portraits/men/12.jpg" class="avatar">
-            <div class="comment-body">
-                <h4>রাকিবুল ইসলাম</h4>
-                <p>দারুন অফার! খুব সহজ ছিল।</p>
-                <span class="time">১২ মিনিট আগে</span>
+            <div class="comment">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" class="avatar">
+                <div class="c-body">
+                    <h4>Nusrat Jahan</h4>
+                    <p>Prothome bissas hoyni, kintu share korar por sotti taka esheche.</p>
+                    <span class="c-time">5 mins ago</span>
+                </div>
             </div>
         </div>
     </div>
 
     <script>
-        // --- DATA & STATE ---
+        // --- PRELOADER ---
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => { preloader.style.display = 'none'; }, 500);
+        });
+
+        // --- DATA ---
         const questions = [
-            { t: "আপনি কি AgenX Ltd সম্পর্কে জানেন?", o: ["হ্যাঁ, জানি", "না", "শুনেছি"] },
-            { t: "আপনার বয়স কত?", o: ["১৮-২৫", "২৬-৩৫", "৩৬+"] },
-            { t: "আপনি কোন ডিভাইস ব্যবহার করছেন?", o: ["Android", "iPhone", "Windows"] },
-            { t: "আমাদের সার্ভিস রেটিং কত দিবেন?", o: ["⭐⭐⭐⭐⭐", "⭐⭐⭐⭐", "⭐⭐⭐"] }
+            { t: "আপনি কি AgenX Ltd সম্পর্কে জানেন?", o: ["হ্যাঁ", "না", "ফেসবুকে দেখেছি"] },
+            { t: "আপনার বয়স কত?", o: ["১৮-২৫ বছর", "২৬-৩৫ বছর", "৩৫+ বছর"] },
+            { t: "আপনি কোন মাধ্যমে পেমেন্ট নিতে চান?", o: ["বিকাশ", "নগদ", "রকেট"] },
+            { t: "আমাদের সার্ভিসের রেটিং কত দিবেন?", o: ["⭐⭐⭐⭐⭐", "⭐⭐⭐⭐", "⭐⭐⭐"] }
         ];
 
         let currentQ = 0;
-        let attempt = 0;
+        let attempts = 0;
         let shareProgress = 0;
+        let shareCount = 0;
+        let termsAccepted = false;
 
-        // --- NAVIGATION FUNCTIONS ---
-        function switchScreen(hideId, showId) {
-            document.getElementById(hideId).classList.add('hidden');
-            const showEl = document.getElementById(showId);
-            showEl.classList.remove('hidden');
-            // Re-trigger animation
-            showEl.style.animation = 'none';
-            showEl.offsetHeight; /* trigger reflow */
-            showEl.style.animation = 'fadeUp 0.6s ease-out';
+        // --- NAVIGATION ---
+        function switchScreen(hide, show) {
+            document.getElementById(hide).classList.add('hidden');
+            const el = document.getElementById(show);
+            el.classList.remove('hidden');
+            el.style.animation = 'none';
+            el.offsetHeight; /* trigger reflow */
+            el.style.animation = 'slideUp 0.5s ease-out';
+        }
+
+        // --- RULES POPUP ---
+        function showRules() {
+            Swal.fire({
+                title: 'গেমের নিয়মাবলী',
+                html: '<ul style="text-align:left; font-size:14px; line-height:1.6;"><li>সব প্রশ্নের সঠিক উত্তর দিন।</li><li>বক্স ওপেন করে পুরস্কার নিশ্চিত করুন।</li><li>শর্ত অনুযায়ী শেয়ার করে টাকা ক্লেইম করুন।</li></ul>',
+                confirmButtonText: 'বুঝতে পেরেছি',
+                confirmButtonColor: '#059669'
+            });
         }
 
         // --- QUIZ LOGIC ---
@@ -400,21 +330,15 @@
             const q = questions[currentQ];
             document.getElementById('q-progress').innerText = `প্রশ্ন ${currentQ + 1}/${questions.length}`;
             document.getElementById('q-text').innerText = q.t;
-            
-            const optionsDiv = document.getElementById('q-options');
-            optionsDiv.innerHTML = '';
-            
+            const div = document.getElementById('q-options');
+            div.innerHTML = '';
             q.o.forEach(opt => {
-                optionsDiv.innerHTML += `
-                    <div class="quiz-option" onclick="nextQuestion()">
-                        ${opt} <i class="fas fa-chevron-right" style="color:#D1D5DB;"></i>
-                    </div>
-                `;
+                div.innerHTML += `<div class="option" onclick="nextQ()">${opt}</div>`;
             });
         }
 
-        function nextQuestion() {
-            if (currentQ < questions.length - 1) {
+        function nextQ() {
+            if(currentQ < questions.length - 1) {
                 currentQ++;
                 loadQuestion();
             } else {
@@ -422,26 +346,26 @@
             }
         }
 
-        // --- LOADING SIMULATION ---
+        // --- LOADING LOGIC ---
         function startLoading() {
             switchScreen('screen-quiz', 'screen-loading');
             let width = 0;
-            const bar = document.getElementById('loading-fill');
-            const msg = document.getElementById('loading-msg');
+            const bar = document.getElementById('load-bar');
             
             const interval = setInterval(() => {
-                width += Math.random() * 10;
-                if (width > 100) width = 100;
+                width += Math.random() * 8;
+                if(width > 100) width = 100;
                 bar.style.width = width + '%';
-                
-                if(width > 30) msg.innerText = "আইপি অ্যাড্রেস যাচাই করা হচ্ছে...";
-                if(width > 70) msg.innerText = "পুরস্কারের প্রাপ্যতা চেক করা হচ্ছে...";
-                
-                if (width === 100) {
+
+                if(width > 30) document.getElementById('chk1').innerHTML = '<i class="fas fa-check-circle" style="color:green"></i> আইপি যাচাই সম্পন্ন';
+                if(width > 60) document.getElementById('chk2').innerHTML = '<i class="fas fa-check-circle" style="color:green"></i> পূর্বের বিজয়ী নেই';
+                if(width > 90) document.getElementById('chk3').innerHTML = '<i class="fas fa-check-circle" style="color:green"></i> পুরস্কার প্রস্তুত';
+
+                if(width === 100) {
                     clearInterval(interval);
-                    setTimeout(() => initGame(), 800);
+                    setTimeout(initGame, 800);
                 }
-            }, 300);
+            }, 200);
         }
 
         // --- GAME LOGIC ---
@@ -449,114 +373,178 @@
             switchScreen('screen-loading', 'screen-game');
             const grid = document.getElementById('box-grid');
             grid.innerHTML = '';
-            
             for(let i=0; i<9; i++) {
-                grid.innerHTML += `<div class="gift-box" onclick="checkBox(this)"><img src="https://i.postimg.cc/4d2GBzGM/box.png" alt="box" class="box-lid"></div>`;
+                grid.innerHTML += `
+                    <div class="gift-box" onclick="checkBox(this)">
+                        <img src="assets/images/box.png" class="lid" alt="box">
+                        <img src="" class="content" alt="result">
+                    </div>`;
             }
         }
 
         function checkBox(box) {
             if(box.classList.contains('opened')) return;
-            
-            attempt++;
+            attempts++;
             box.classList.add('opened');
-            
-            if (attempt < 3) {
+            const contentImg = box.querySelector('.content');
+
+            if(attempts < 3) {
                 // Fail
-                box.innerHTML = '💨';
-                box.style.background = '#FEE2E2'; // Red-ish
-                Swal.fire({
-                    icon: 'error',
-                    title: 'দুঃখিত!',
-                    text: 'এই বক্সটি খালি ছিল। আবার চেষ্টা করুন!',
-                    confirmButtonText: 'চেষ্টা করুন',
-                    confirmButtonColor: '#F97316'
-                });
+                box.style.backgroundColor = '#FEE2E2';
+                contentImg.src = 'https://cdn-icons-png.flaticon.com/512/1828/1828843.png'; // Cross Icon
+                box.classList.add('shake');
+                setTimeout(() => {
+                    Swal.fire({
+                        icon: 'error', title: 'দুঃখিত!', text: 'বক্সটি খালি ছিল। আবার চেষ্টা করুন!', confirmButtonColor: '#F59E0B'
+                    });
+                }, 300);
             } else {
                 // Win
-                box.innerHTML = '💰';
-                box.style.background = '#D1FAE5'; // Green-ish
+                box.style.backgroundColor = '#D1FAE5';
+                contentImg.src = 'https://i.postimg.cc/PJxSrGM2/icon.png'; // Custom Money Icon
                 fireConfetti();
-                Swal.fire({
-                    title: 'অভিনন্দন! 🎉',
-                    text: 'আপনি ১০,০০০ টাকা জিতেছেন!',
-                    imageUrl: 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png',
-                    imageWidth: 100,
-                    imageHeight: 100,
-                    confirmButtonText: 'টাকা নিন',
-                    confirmButtonColor: '#10B981',
-                    allowOutsideClick: false
-                }).then(() => {
-                    switchScreen('screen-game', 'screen-share');
-                });
+                setTimeout(() => {
+                    Swal.fire({
+                        title: 'অভিনন্দন! 🎉',
+                        text: 'আপনি ১০,০০০ টাকা জিতেছেন!',
+                        imageUrl: 'https://i.postimg.cc/PJxSrGM2/icon.png',
+                        imageWidth: 100,
+                        imageHeight: 100,
+                        confirmButtonText: 'টাকা নিন',
+                        confirmButtonColor: '#10B981',
+                        allowOutsideClick: false
+                    }).then(() => switchScreen('screen-game', 'screen-share'));
+                }, 500);
             }
         }
 
-        // --- SHARE LOGIC ---
-        function shareAction(platform) {
-            // Fake loading/share simulation
+        // --- SHARE LOGIC (STRONG) ---
+        function openSharePopup(platform) {
+            if (termsAccepted) {
+                simulateShare(platform);
+                return;
+            }
+
+            // Checkbox Popup Logic
             Swal.fire({
-                title: 'শেয়ার করা হচ্ছে...',
+                title: 'শর্তাবলী নিশ্চিত করুন',
+                html: `
+                    <div style="text-align:left; font-size:14px;">
+                        <input type="checkbox" id="terms-check">
+                        <label for="terms-check"> I accept </label>
+                        <a href="conditions.html" target="_blank">Terms & Conditions</a>
+                    </div>
+                `,
+                showCancelButton: true,
+                confirmButtonText: 'Confirm & Share',
+                confirmButtonColor: '#2563EB',
+                preConfirm: () => {
+                    const checked = document.getElementById('terms-check').checked;
+                    if(!checked) Swal.showValidationMessage('আপনাকে অবশ্যই শর্তাবলী মেনে নিতে হবে');
+                    return checked;
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    termsAccepted = true;
+                    simulateShare(platform);
+                }
+            });
+        }
+
+        function simulateShare(platform) {
+            // Fake Loading
+            Swal.fire({
+                title: 'শেয়ার করা হচ্ছে...',
                 timer: 2000,
-                didOpen: () => { Swal.showLoading() }
+                didOpen: () => Swal.showLoading()
             }).then(() => {
-                shareProgress += 20;
-                if (shareProgress > 100) shareProgress = 100;
-                
-                document.getElementById('share-fill').style.width = shareProgress + '%';
-                document.getElementById('share-percent').innerText = shareProgress + '%';
-                
+                // Progress Logic: Fast initially, then slow
+                shareCount++;
+                if (shareProgress < 50) {
+                    shareProgress += 25; // First 2 shares: 25+25 = 50%
+                } else if (shareProgress < 80) {
+                    shareProgress += 10; // Next 3 shares: 10 each
+                } else {
+                    shareProgress += 5; // Very slow at the end
+                }
+
+                if(shareProgress > 100) shareProgress = 100;
+
+                // Update UI
+                document.getElementById('share-bar').style.width = shareProgress + '%';
+                document.getElementById('share-percent').innerText = shareProgress;
+
                 if (shareProgress === 100) {
                     document.getElementById('claim-btn').classList.remove('hidden');
+                    Swal.fire('সম্পন্ন!', 'ভেরিফিকেশন সম্পন্ন হয়েছে।', 'success');
+                } else {
                     Swal.fire({
-                        icon: 'success',
-                        title: 'সম্পন্ন হয়েছে!',
-                        text: 'আপনি এখন টাকা ক্লেইম করতে পারবেন।',
-                        confirmButtonColor: '#10B981'
+                        icon: 'warning',
+                        title: 'শেয়ার সম্পন্ন হয়নি',
+                        text: `আরও শেয়ার প্রয়োজন! (${shareProgress}% সম্পন্ন)`,
+                        confirmButtonText: 'আবার শেয়ার করুন'
                     });
                 }
             });
             
-            // Redirect to whatsapp/messenger (optional)
-            // if(platform === 'wa') window.open('whatsapp://send?text=Look! I won 10000tk from AgenX...', '_blank');
+            // Optional: Actually open link
+            // if(platform === 'wa') window.location.href = "whatsapp://send?text=...";
         }
-        
+
         function finalClaim() {
-             Swal.fire({
+            Swal.fire({
                 title: 'ধন্যবাদ!',
-                text: 'আপনার অনুরোধ গ্রহণ করা হয়েছে। ২৪ ঘন্টার মধ্যে টাকা পৌঁছে যাবে।',
+                text: 'আপনার আবেদন গ্রহণ করা হয়েছে। ২৪ ঘন্টার মধ্যে টাকা পাঠানো হবে।',
                 icon: 'success',
-                confirmButtonColor: '#10B981'
+                confirmButtonColor: '#059669'
             });
         }
 
-        // --- CONFETTI EFFECT ---
-        function fireConfetti() {
-            var duration = 3 * 1000;
-            var end = Date.now() + duration;
+        // --- FAKE COMMENT SYSTEM ---
+        function postComment() {
+            const input = document.getElementById('user-comment');
+            const text = input.value.trim();
+            if(!text) return;
 
-            (function frame() {
-                confetti({
-                    particleCount: 5,
-                    angle: 60,
-                    spread: 55,
-                    origin: { x: 0 },
-                    colors: ['#10B981', '#F97316']
-                });
-                confetti({
-                    particleCount: 5,
-                    angle: 120,
-                    spread: 55,
-                    origin: { x: 1 },
-                    colors: ['#10B981', '#F97316']
-                });
+            // Update Count
+            const countEl = document.getElementById('comment-count');
+            let count = parseInt(countEl.innerText);
+            countEl.innerText = count + 1;
 
-                if (Date.now() < end) {
-                    requestAnimationFrame(frame);
-                }
-            }());
+            // Create HTML
+            const newComment = `
+                <div class="comment">
+                    <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="avatar">
+                    <div class="c-body">
+                        <h4>Guest User</h4>
+                        <p>${text}</p>
+                        <span class="c-time">Just now</span>
+                    </div>
+                </div>
+            `;
+            
+            // Add to top
+            document.getElementById('comment-list').insertAdjacentHTML('afterbegin', newComment);
+            input.value = '';
+            
+            Swal.fire({
+                toast: true, position: 'top-end', icon: 'success', 
+                title: 'Comment Posted', showConfirmButton: false, timer: 1500
+            });
         }
 
+        // Confetti
+        function fireConfetti() {
+            var duration = 3000; var end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#059669', '#F59E0B'] });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#059669', '#F59E0B'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+    </script>
+</body>
+</html>
     </script>
 </body>
 </html>
